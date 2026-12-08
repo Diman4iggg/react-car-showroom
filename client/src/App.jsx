@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router'
+import Catalog from './Catalog.jsx'
+import CarDetails from './pages/CarDetails.jsx'
+import { AboutPage, ContactsPage } from './pages/CompanyPages.jsx'
 import './App.css'
+import './Pages.css'
 
 async function request(path, body, signal) {
   const options = { signal }
@@ -61,6 +66,7 @@ function GoogleButton({ clientId, onSignIn, onError }) {
 }
 
 function App() {
+  const { pathname } = useLocation()
   const [user, setUser] = useState(null)
   const [googleClientId, setGoogleClientId] = useState(null)
   const [registering, setRegistering] = useState(false)
@@ -68,6 +74,10 @@ function App() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const flight = useRef(false)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -114,46 +124,72 @@ function App() {
   }
 
   return (
-    <main className="account">
-      <h1>Автосалон</h1>
-      {loading ? <p role="status">Проверяем вход…</p> : user ? (
-        <section>
-          <h2>Личный кабинет</h2>
-          <p>Вы вошли как <strong>{user.name}</strong>.</p>
-          <button type="button" disabled={busy} onClick={() => submit('logout', {})}>
-            Выйти
-          </button>
-        </section>
-      ) : (
-        <section>
-          <h2>{registering ? 'Регистрация' : 'Вход'}</h2>
-          <form onSubmit={handleSubmit}>
-            <label>
-              Логин
-              <input name="login" autoComplete="username" required maxLength={32}
-                minLength={registering ? 3 : undefined}
-                pattern={registering ? '[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}' : undefined} />
-            </label>
-            <label>
-              Пароль
-              <input name="password" type="password" required maxLength={128}
-                minLength={registering ? 12 : undefined}
-                autoComplete={registering ? 'new-password' : 'current-password'} />
-            </label>
-            {registering && <p className="account-hint">Логин из 3–32 символов, пароль от 12 символов.</p>}
-            <button type="submit" disabled={busy}>{registering ? 'Создать аккаунт' : 'Войти'}</button>
-          </form>
-          <button className="switch-mode" type="button" disabled={busy} onClick={() => {
-            setRegistering(!registering)
-            setError('')
-          }}>
-            {registering ? 'У меня есть аккаунт' : 'Зарегистрироваться'}
-          </button>
-          {googleClientId && <GoogleButton clientId={googleClientId} onSignIn={submit} onError={setError} />}
-        </section>
-      )}
-      {error && <p className="account-error" role="alert">{error}</p>}
-    </main>
+    <>
+      <header className="site-header">
+        <Link className="site-brand" to="/cars">CarShowroom</Link>
+        <nav className="site-nav" aria-label="Основная навигация">
+          <NavLink to="/cars">Каталог</NavLink>
+          <NavLink to="/about">О компании</NavLink>
+          <NavLink to="/contacts">Контакты</NavLink>
+        </nav>
+      </header>
+      <div className="showroom">
+        <aside className="account" aria-label="Аккаунт">
+          {loading ? <p role="status">Проверяем вход…</p> : user ? (
+            <section>
+              <h2>Личный кабинет</h2>
+              <p>Вы вошли как <strong>{user.name}</strong>.</p>
+              <button type="button" disabled={busy} onClick={() => submit('logout', {})}>
+                Выйти
+              </button>
+            </section>
+          ) : (
+            <section>
+              <h2>{registering ? 'Регистрация' : 'Вход'}</h2>
+              <form onSubmit={handleSubmit}>
+                <label>
+                  Логин
+                  <input name="login" autoComplete="username" required maxLength={32}
+                    minLength={registering ? 3 : undefined}
+                    pattern={registering ? '[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}' : undefined} />
+                </label>
+                <label>
+                  Пароль
+                  <input name="password" type="password" required maxLength={128}
+                    minLength={registering ? 12 : undefined}
+                    autoComplete={registering ? 'new-password' : 'current-password'} />
+                </label>
+                {registering && <p className="account-hint">Логин из 3–32 символов, пароль от 12 символов.</p>}
+                <button type="submit" disabled={busy}>{registering ? 'Создать аккаунт' : 'Войти'}</button>
+              </form>
+              <button className="switch-mode" type="button" disabled={busy} onClick={() => {
+                setRegistering(!registering)
+                setError('')
+              }}>
+                {registering ? 'У меня есть аккаунт' : 'Зарегистрироваться'}
+              </button>
+              {googleClientId && <GoogleButton clientId={googleClientId} onSignIn={submit} onError={setError} />}
+            </section>
+          )}
+          {error && <p className="account-error" role="alert">{error}</p>}
+        </aside>
+        <main className="showroom-main">
+          <Routes>
+            <Route path="/" element={<Navigate to="/cars" replace />} />
+            <Route path="/cars" element={<Catalog key={user?.id ?? 'guest'} canEdit={Boolean(user)} />} />
+            <Route path="/cars/:id" element={<CarDetails canBook={Boolean(user)} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contacts" element={<ContactsPage />} />
+            <Route path="*" element={
+              <article className="showroom-page">
+                <h1>Страница не найдена</h1>
+                <Link to="/cars">Вернуться в каталог</Link>
+              </article>
+            } />
+          </Routes>
+        </main>
+      </div>
+    </>
   )
 }
 

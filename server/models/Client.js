@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 const clientSchema = new mongoose.Schema(
   {
+    account: { type: mongoose.Schema.Types.ObjectId, ref: 'User', unique: true, sparse: true },
     firstName: { type: String, required: true, trim: true, maxlength: 80 },
     lastName: { type: String, required: true, trim: true, maxlength: 80 },
     phone: {

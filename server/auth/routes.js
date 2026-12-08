@@ -4,9 +4,9 @@ const { OAuth2Client } = require('google-auth-library');
 const User = require('./User');
 const { hashPassword, verifyPassword } = require('./password');
 const { Session, requireUser, startSession, destroySession } = require('./sessions');
+const requireSameOrigin = require('./origin');
 
 const router = express.Router();
-const appOrigin = process.env.APP_ORIGIN ? new URL(process.env.APP_ORIGIN).origin : null;
 const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim() || null;
 const google = new OAuth2Client();
 const attempts = rateLimit({
@@ -17,23 +17,9 @@ const attempts = rateLimit({
   message: { error: 'Слишком много попыток. Попробуйте позже.' },
 });
 
-function isAllowedOrigin(req) {
-  const origin = req.get('origin');
-  if (appOrigin || process.env.NODE_ENV === 'production') {
-    return Boolean(appOrigin) && origin === appOrigin;
-  }
-
-  const host = req.get('host');
-  return /^(?:localhost|127\.0\.0\.1|\[::1\]):\d+$/.test(host ?? '')
-    && origin === 'http://' + host;
-}
-
 router.use((req, res, next) => {
   res.set('Cache-Control', 'no-store');
-  if (req.method === 'POST' && !isAllowedOrigin(req)) {
-    return res.status(403).json({ error: 'Запрос с неизвестного сайта.' });
-  }
-  next();
+  return req.method === 'POST' ? requireSameOrigin(req, res, next) : next();
 });
 router.use(express.json({ limit: '16kb' }));
 

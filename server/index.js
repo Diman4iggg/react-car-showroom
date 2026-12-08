@@ -1,10 +1,10 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const models = require('./models');
-const { Car } = models;
 
 const app = express();
 app.use('/api/auth', require('./auth/routes'));
+app.use('/api/cars', require('./routes/cars'));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -12,16 +12,6 @@ app.get('/api/health', async (req, res) => {
     res.json({ status: 'ok', database: 'connected' });
   } catch {
     res.status(503).json({ status: 'error', database: 'unavailable' });
-  }
-});
-
-app.get('/api/cars', async (req, res) => {
-  try {
-    const cars = await Car.find().sort({ brand: 1, model: 1 }).lean();
-    res.json(cars);
-  } catch (error) {
-    console.error(error.message);
-    res.status(500).json({ error: 'Не удалось загрузить каталог' });
   }
 });
 
