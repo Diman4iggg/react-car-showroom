@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { CarRecordDates, CatalogClock } from './CatalogDates.jsx'
+import CarAdvisor from './components/CarAdvisor.jsx'
 import { carsRequest, describeCatalogError, fuels, money } from './cars.js'
 import './Catalog.css'
 
@@ -127,6 +128,7 @@ export default function Catalog({ canEdit }) {
         {canEdit && <button type="button" disabled={busy} onClick={() => openEditor(null)}>Добавить автомобиль</button>}
       </div>
       <CatalogClock />
+      {canEdit && <CarAdvisor />}
       <div className="catalog-filters">
         <label>
           Поиск

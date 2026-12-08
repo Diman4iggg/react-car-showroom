@@ -25,3 +25,14 @@ npm.cmd run dev
 В Google Auth Platform создайте OAuth Client ID типа **Web application**. В **Authorized JavaScript origins** добавьте `http://localhost` и адрес с портом из вывода Vite (например, `http://localhost:5174`). Для этой кнопки используется JavaScript callback, поэтому настройка redirect URI не нужна.
 
 Создайте `server/.env` по примеру `server/.env.example`. Укажите публичный Client ID в `GOOGLE_CLIENT_ID` и перезапустите сервер. При локальном запуске через Vite параметр `APP_ORIGIN` можно оставить пустым. Для развёрнутого сайта укажите его адрес в `APP_ORIGIN` и в настройках Google. Client Secret для этой интеграции не требуется.
+
+## AI-консультант
+
+Консультант использует модель `@cf/meta/llama-3.1-8b-instruct` в Cloudflare Workers AI. Для учебного запуска выберите тариф Workers Free. В [панели Cloudflare](https://dash.cloudflare.com/) откройте Workers AI и создайте API-токен по шаблону Workers AI. Добавьте идентификатор аккаунта и токен в существующий `server/.env`:
+
+```dotenv
+CLOUDFLARE_ACCOUNT_ID=идентификатор_аккаунта
+CLOUDFLARE_API_TOKEN=токен
+```
+
+Перезапустите Express. После входа в аккаунт откройте «AI-консультант» в каталоге.

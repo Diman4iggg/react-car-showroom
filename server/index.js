@@ -5,6 +5,7 @@ const models = require('./models');
 const app = express();
 app.use('/api/auth', require('./auth/routes'));
 app.use('/api/cars', require('./routes/cars'));
+app.use('/api/advisor', require('./routes/advisor'));
 
 app.get('/api/health', async (req, res) => {
   try {

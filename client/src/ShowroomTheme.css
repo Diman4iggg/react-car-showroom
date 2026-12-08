@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --text: #b7c1ce;
+  --text-h: #f0f3f8;
+  --bg: #10151c;
+  --border: #303c49;
+  --accent: #b9dfff;
+  --accent-bg: #223141;
+  --panel: #151d27;
+  --chrome: linear-gradient(120deg, #66778a, #eaf3fb 34%, #8b9eae 69%, #536477);
+  --heading: 'Bahnschrift', 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(ellipse at 60% 0, #263241 0, var(--bg) 58%) fixed;
+}
+
+#root {
+  width: min(100%, 1350px);
+  background: #10151cbd;
+}
+
+.site-header {
+  position: relative;
+  background: linear-gradient(120deg, #131b25, #202c3a, #10151c);
+}
+
+.site-header::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  content: '';
+  background: var(--chrome);
+}
+
+.site-brand {
+  font-family: var(--heading);
+  letter-spacing: 0.045em;
+  font-size: 1.25rem;
+}
+
+.showroom {
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  align-items: start;
+}
+
+.showroom .account {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--panel);
+}
+
+.car-card, .car-tool, .catalog-clock, .car-form {
+  background: linear-gradient(150deg, #1c2733, var(--panel) 64%);
+}
+
+.car-card, .site-nav a, .showroom :is(button, input, select, textarea) {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.car-card:hover {
+  border-color: #70879a;
+}
+
+.showroom button:not(:disabled):hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.showroom button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.site-header a:focus-visible,
+.showroom :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.catalog-heading h1 {
+  font-weight: 650;
+}
+
+.car-preview {
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: #0c1118;
+}
+
+.car-preview-stage {
+  display: grid;
+  place-items: center;
+  height: clamp(13rem, 43vw, 24rem);
+  background: radial-gradient(ellipse at 50% 50%, #435569, #18212c 55%, #0c1118 80%);
+}
+
+.car-preview-stage canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.paint-swatch {
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.car-preview figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.car-preview figcaption label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.car-preview input[type="range"] {
+  max-width: 45vw;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .showroom { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-card, .site-nav a, .showroom :is(button, input, select, textarea) { transition: none; }
+}

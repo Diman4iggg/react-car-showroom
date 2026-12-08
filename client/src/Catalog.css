@@ -25,6 +25,16 @@
   margin-bottom: 1rem;
 }
 
+.catalog .catalog-advisor {
+  margin: 0 0 1rem;
+}
+
+.catalog-advisor summary {
+  cursor: pointer;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
 .catalog-heading h1,
 .catalog h3,
 .catalog .car-card-title {

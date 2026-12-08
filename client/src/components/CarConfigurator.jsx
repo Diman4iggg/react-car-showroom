@@ -1,10 +1,12 @@
-import { useReducer } from 'react'
+import { lazy, Suspense, useReducer } from 'react'
 import { money } from '../cars.js'
 
+const CarPreview = lazy(() => import('./CarPreview.jsx'))
+
 const colors = [
-  { id: 'factory', name: 'Стандартный цвет', price: 0 },
-  { id: 'metallic', name: 'Серебристый металлик', price: 950 },
-  { id: 'pearl', name: 'Белый перламутр', price: 1450 },
+  { id: 'factory', name: 'Стандартный цвет', price: 0, paint: '#506e8d' },
+  { id: 'metallic', name: 'Серебристый металлик', price: 950, paint: '#aeb8c3' },
+  { id: 'pearl', name: 'Белый перламутр', price: 1450, paint: '#efede6' },
 ]
 
 const features = [
@@ -78,6 +80,9 @@ export default function CarConfigurator({ basePrice, factoryColor = '' }) {
   return (
     <section className="car-tool" aria-labelledby="configurator-title">
       <h2 id="configurator-title">Конфигуратор</h2>
+      <Suspense fallback={<p role="status">Загружаем 3D-модель…</p>}>
+        <CarPreview paintColor={color.paint} paintName={color.name} />
+      </Suspense>
       <div className="car-tool-fields">
         <label>
           Цвет
